@@ -18,7 +18,7 @@ iframe.listo{opacity:1}
 #carga small{opacity:.75;font-weight:400}</style>
 </head><body>
 <div id="carga"><img src="icono-180.png" alt=""><div>Mesa de Ayuda de Sistemas</div><small>Cargando…</small></div>
-<iframe id="app" onload="this.classList.add('listo')" allow="camera; microphone; clipboard-write" title="Mesa de Ayuda"></iframe>
+<iframe id="app" allow="camera; microphone; clipboard-write" title="Mesa de Ayuda"></iframe>
 <script>
 // Mesa de Ayuda TI - ESE San Isidro. Abre la app sin el aviso superior de Google.
 // Sistema creado por Ing. Sebastian Rodriguez Bucheli
@@ -30,6 +30,8 @@ marco.src = BASE + (q.get("p") ? "?p=" + encodeURIComponent(q.get("p")) + "&" : 
 window.addEventListener("message", function (e) {
   var d = e.data || {};
   if (d.mesaAyuda === "ir" && typeof d.url === "string" && d.url.indexOf(BASE) === 0) marco.src = d.url;
+  if (d.mesaAyuda === "listo") marco.classList.add("listo");
 });
+setTimeout(function () { marco.classList.add("listo"); }, 25000); // por si acaso
 </script>
 </body></html>
