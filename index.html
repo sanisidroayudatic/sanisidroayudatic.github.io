@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Soporte TI - ESE San Isidro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Soporte TI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#26266a">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-180.png">
+<link rel="manifest" href="manifest.json">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#26266a}
+iframe{border:0;width:100%;height:100%;display:block;background:#f3f5f7;padding-top:env(safe-area-inset-top);box-sizing:border-box;position:relative;z-index:1;opacity:0;transition:opacity .3s}
+iframe.listo{opacity:1}
+#carga{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font:600 17px -apple-system,system-ui,sans-serif}
+#carga img{width:110px;height:110px;border-radius:26px;background:#fff}
+#carga small{opacity:.75;font-weight:400}</style>
+</head><body>
+<div id="carga"><img src="icono-180.png" alt=""><div>Mesa de Ayuda de Sistemas</div><small>Cargando…</small></div>
+<iframe id="app" onload="this.classList.add('listo')" allow="camera; microphone; clipboard-write" title="Mesa de Ayuda"></iframe>
+<script>
+// Mesa de Ayuda TI - ESE San Isidro. Abre la app sin el aviso superior de Google.
+// Sistema creado por Ing. Sebastian Rodriguez Bucheli
+var BASE = "https://script.google.com/macros/s/AKfycbzrFWbMf--6om08XDghLI7ky7rJ4AYDLPsPRmLR3D-SYDu2jOLlD6WT6aeQX-f08hcY/exec";
+var q = new URLSearchParams(location.search); q.set("marco", "1");
+var marco = document.getElementById("app");
+marco.src = BASE + (q.get("p") ? "?p=" + encodeURIComponent(q.get("p")) + "&" : "?") +
+  Array.from(q).filter(function (x) { return x[0] !== "p"; }).map(function (x) { return encodeURIComponent(x[0]) + "=" + encodeURIComponent(x[1]); }).join("&");
+window.addEventListener("message", function (e) {
+  var d = e.data || {};
+  if (d.mesaAyuda === "ir" && typeof d.url === "string" && d.url.indexOf(BASE) === 0) marco.src = d.url;
+});
+</script>
+</body></html>
