@@ -31,6 +31,10 @@ window.addEventListener("message", function (e) {
   var d = e.data || {};
   if (d.mesaAyuda === "ir" && typeof d.url === "string" && d.url.indexOf(BASE) === 0) marco.src = d.url;
   if (d.mesaAyuda === "listo") marco.classList.add("listo");
+  if (d.mesaAyuda === "permisoNotif" && "Notification" in window && Notification.permission === "default") Notification.requestPermission();
+  if (d.mesaAyuda === "notificar" && "Notification" in window && Notification.permission === "granted") {
+    try { var n = new Notification(String(d.titulo || "Nuevo ticket").slice(0, 80), { body: String(d.texto || "").slice(0, 200), icon: "icono-180.png", requireInteraction: !!d.critico }); n.onclick = function () { window.focus(); n.close(); }; } catch (err) {}
+  }
 });
 setTimeout(function () { marco.classList.add("listo"); }, 25000); // por si acaso
 </script>
